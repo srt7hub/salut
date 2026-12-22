@@ -1,0 +1,6 @@
+.DS_Store
+.vercel/
+.env*
+*.xlsx
+*.pdf
+node_modules/

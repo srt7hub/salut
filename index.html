@@ -1,0 +1,13 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Вспышка · Каталог пиротехники</title>
+<link rel="stylesheet" href="style.css">
+<header><div class="brand"><svg width="36" height="36" viewBox="0 0 40 40" stroke="currentColor" stroke-linecap="round" stroke-width="3.5" id="star"></svg>Вспышка<small>Башкортостан</small></div><button class="featured" id="fav"></button></header>
+<main><section class="hero"><img class="burst" src="images/fireworks.jpg" alt=""><img class="burst second" src="images/sparkle.jpg" alt=""><div class="kicker">Башкортостан · 2027</div><h1>Огни Нового года</h1><p>Смотрите видео, сравнивайте цены и сохраняйте понравившиеся товары.</p></section>
+<div class="tools"><label><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><input type="search" id="query" aria-label="Поиск" placeholder="Название или артикул"></label>
+<select id="budget" aria-label="Бюджет"><option value="0">Любая цена</option><option value="500">До 500 ₽</option><option value="1000">До 1 000 ₽</option><option value="2000">До 2 000 ₽</option><option value="3000">До 3 000 ₽</option><option value="5000">До 5 000 ₽</option><option value="-1">От 5 000 ₽</option></select>
+<select id="sorting" aria-label="Сортировка"><option value="0">Подборка</option><option value="1">Сначала дешевле</option><option value="2">Сначала дороже</option><option value="3">Больше залпов</option><option value="4">По названию</option><option value="5">По порядку</option></select><button id="videos">▷ Только с видео</button></div>
+<div id="cats" class="cluster"></div><div class="bar"><h2 id="total" aria-live="polite"></h2><button class="text" id="clear">Сбросить фильтры</button></div><section class="grid" id="list"></section>
+<div class="footer muted">Цены за указанную единицу продажи. Фотографии из каталогов поставщиков. Упаковка может отличаться.<br>Для воспроизведения видео требуется интернет. </div></main>
+<button id="topbtn" aria-label="Наверх" hidden>↑</button><dialog id="detail"></dialog>
+<script src="products.js"></script>
+<script src="app.js"></script>
+</html>
