@@ -14,16 +14,16 @@ function render(){
  $('videos').classList.toggle('active',only);
  $('cats').innerHTML=names.map((n,i)=>'<button data-cat="'+i+'" class="'+(i===category?'active':'')+'">'+n+'</button>').join('');
 
- $('total').innerHTML=(liked?'Избранное':category?names[category]:'Каталог')+' <small>'+shown.length+' из 95</small>';
+ $('total').innerHTML=(liked?'Избранное':category?names[category]:'Каталог')+' <small>'+shown.length+' из '+data.length+'</small>';
  $('clear').hidden=!(category||liked||only||q||limit||sort);
- $('list').innerHTML=shown.map(x=>'<article><button class="heart '+(likes.has(x.i)?'like':'')+'" aria-label="Избранное — '+x.n+'" aria-pressed="'+likes.has(x.i)+'" data-heart="'+x.i+'">'+heart+'</button><button class="photo" data-open="'+x.i+'"><img loading="lazy" alt="'+x.n+'"></button><div class="code">'+x.k+'</div><button class="name" data-open="'+x.i+'">'+x.n+'</button><div class="spec">'+specs(x)+'</div><div class="row"><div class="money">'+rub(x.p)+'</div><button class="play" data-'+(x.v?'video':'open')+'="'+x.i+'">'+(x.v?play+' Видео':'Фото искр')+'</button></div></article>').join('')||'<div class="empty">Нет подходящих товаров. Попробуйте другой фильтр.</div>';
+ $('list').innerHTML=shown.map(x=>'<article><button class="heart '+(likes.has(x.i)?'like':'')+'" aria-label="Избранное — '+x.n+'" aria-pressed="'+likes.has(x.i)+'" data-heart="'+x.i+'">'+heart+'</button><button class="photo" data-open="'+x.i+'"><img loading="lazy" alt="'+x.n+'"></button><div class="code">'+x.k+'</div><button class="name" data-open="'+x.i+'">'+x.n+'</button><div class="spec">'+specs(x)+'</div><div class="row"><div class="money">'+priceLabel(x)+'</div><button class="play" data-'+(x.v?'video':'open')+'="'+x.i+'">'+(x.v?play+' Видео':'Фото искр')+'</button></div></article>').join('')||'<div class="empty">Нет подходящих товаров. Попробуйте другой фильтр.</div>';
  document.querySelectorAll('.photo img').forEach((el,i)=>el.src=shown[i].pic)
 }
 function reset(){category=0;only=liked=false;$('query').value='';$('budget').value=$('sorting').value='0';render()}
 function show(i,video=false){
  const x=data[i-1],v=x.v,yt=v.includes('youtube.com'),url=v.includes('private')?v:v.replace('rutube.ru/play/embed/','rutube.ru/video/');
  current=i;
- diag.innerHTML='<div class="detail"><div class="top"><small>'+tabs[x.t]+' · '+x.k+'</small><button class="close" aria-label="Закрыть" data-close>×</button></div><div class="stage" id="stage"></div><div class="row"><div><h2>'+x.n+'</h2><p>'+specs(x)+(x.z?' · '+x.u:'')+'</p></div><div class="pricebox"><div class="money">'+rub(x.p)+'</div>'+(v?'<button class="play" data-'+(video?'open':'video')+'="'+i+'">'+(video?'К фото':play+' Смотреть видео')+'</button>':'<small>Видео не найдено</small>')+'</div></div><nav><button data-prev>←</button><button data-next>→</button><button class="text" data-save>'+ (likes.has(i)?'Из избранного':'В избранное')+'</button>'+(v?'<a target="_blank" rel="noopener" href="'+url+'">Открыть видео ↗</a>':'')+(x.alt&&x.alt!==v?'<a target="_blank" rel="noopener" href="'+x.alt+'">YouTube ↗</a>':'')+'<a target="_blank" rel="noopener" href="'+x.s+'">Источник фото ↗</a></nav></div>';
+ diag.innerHTML='<div class="detail"><div class="top"><small>'+tabs[x.t]+' · '+x.k+'</small><button class="close" aria-label="Закрыть" data-close>×</button></div><div class="stage" id="stage"></div><div class="row"><div><h2>'+x.n+'</h2><p>'+specs(x)+(x.z?' · '+x.u:'')+'</p></div><div class="pricebox"><div class="money">'+priceLabel(x)+'</div>'+(v?'<button class="play" data-'+(video?'open':'video')+'="'+i+'">'+(video?'К фото':play+' Смотреть видео')+'</button>':'<small>Видео не найдено</small>')+'</div></div><nav><button data-prev>←</button><button data-next>→</button><button class="text" data-save>'+ (likes.has(i)?'Из избранного':'В избранное')+'</button>'+(v?'<a target="_blank" rel="noopener" href="'+url+'">Открыть видео ↗</a>':'')+(x.alt&&x.alt!==v?'<a target="_blank" rel="noopener" href="'+x.alt+'">YouTube ↗</a>':'')+'<a target="_blank" rel="noopener" href="'+x.s+'">Источник фото ↗</a></nav></div>';
  let stage=$('stage');
  if(!video){let img=new Image();img.src=x.pic;img.alt=x.n;stage.append(img);if(x.effect){stage.classList.add('dual');const effect=new Image();effect.src=x.effect;effect.alt="Эффект";stage.append(effect);diag.querySelector('nav').insertAdjacentHTML('beforeend','<a target="_blank" rel="noopener" href="https://www.ru-fire.ru/catalog/khlopushki-bengalskie-svechi/svecha-bengalskaya-200-mm-festivalnaya/">Источник фото искр ↗</a>')}}
  else if(yt){stage.innerHTML='<div class="external"><a class="primary" target="_blank" rel="noopener" href="'+v+'">Смотреть на YouTube ↗</a></div>'}
@@ -48,3 +48,5 @@ $('query').oninput=render;$('sorting').onchange=$('budget').onchange=render;
 onscroll=()=>$('topbtn').hidden=scrollY<600;$('topbtn').onclick=()=>scrollTo(0,0);
 render();
 
+
+function priceLabel(x){return x.maxPrice ? x.p+'–'+rub(x.maxPrice) : rub(x.p)}
