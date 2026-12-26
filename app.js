@@ -7,14 +7,15 @@ try{likes=new Set(JSON.parse(localStorage.getItem('flash-favs')||'[]'))}catch{}
 function save(i){likes.has(i)?likes.delete(i):likes.add(i);try{localStorage.setItem('flash-favs',JSON.stringify([...likes]))}catch{}render()}
 const norm=t=>t.toLowerCase().replaceAll('ё','е').replace(/[рсоке]/g,c=>({'р':'p','с':'c','о':'o','к':'k','е':'e'}[c])).replace(/[^а-яa-z0-9+]/g,'');
 const specs=x=>x.z?x.z+' '+(x.t===5?'зарядов':x.z%10===1&&x.z%100!==11?'залп':x.z%10>=2&&x.z%10<=4&&!(x.z%100>=12&&x.z%100<=14)?'залпа':'залпов')+' · '+x.m+'″':x.u;
+const available = data.filter(x => !x.soldOut);
 function render(){
  const limit=+$('budget').value,q=norm($('query').value),sort=+$('sorting').value;
- shown=data.filter(x=>(!category||category===x.t+1)&&(!liked||likes.has(x.i))&&(!only||x.v)&&(!limit||(limit<0?x.p>=5000:x.p<=limit))&&(!q||norm(x.n+' '+x.k+' '+tabs[x.t]+' '+(x.t===3?'бенгальская свеча':'')).includes(q))).sort((a,b)=>[rank(a)-rank(b),a.p-b.p,b.p-a.p,b.z-a.z,a.n.localeCompare(b.n,'ru'),a.i-b.i][$('sorting').value]);
- $('fav').innerHTML=heart+' Избранное <span>'+likes.size+'</span>';$('fav').classList.toggle('active',liked);
+ shown=available.filter(x=>(!category||category===x.t+1)&&(!liked||likes.has(x.i))&&(!only||x.v)&&(!limit||(limit<0?x.p>=5000:x.p<=limit))&&(!q||norm(x.n+' '+x.k+' '+tabs[x.t]+' '+(x.t===3?'бенгальская свеча':'')).includes(q))).sort((a,b)=>[rank(a)-rank(b),a.p-b.p,b.p-a.p,b.z-a.z,a.n.localeCompare(b.n,'ru'),a.i-b.i][$('sorting').value]);
+ $('fav').innerHTML=heart+' Избранное <span>'+available.filter(x=>likes.has(x.i)).length+'</span>';$('fav').classList.toggle('active',liked);
  $('videos').classList.toggle('active',only);
  $('cats').innerHTML=names.map((n,i)=>'<button data-cat="'+i+'" class="'+(i===category?'active':'')+'">'+n+'</button>').join('');
 
- $('total').innerHTML=(liked?'Избранное':category?names[category]:'Каталог')+' <small>'+shown.length+' из '+data.length+'</small>';
+ $('total').innerHTML=(liked?'Избранное':category?names[category]:'Каталог')+' <small>'+shown.length+' из '+available.length+'</small>';
  $('clear').hidden=!(category||liked||only||q||limit||sort);
  $('list').innerHTML=shown.map(x=>'<article><button class="heart '+(likes.has(x.i)?'like':'')+'" aria-label="Избранное — '+x.n+'" aria-pressed="'+likes.has(x.i)+'" data-heart="'+x.i+'">'+heart+'</button><button class="photo" data-open="'+x.i+'"><img loading="lazy" alt="'+x.n+'"></button><div class="code">'+x.k+'</div><button class="name" data-open="'+x.i+'">'+x.n+'</button><div class="spec">'+specs(x)+'</div><div class="row"><div class="money">'+priceLabel(x)+'</div><button class="play" data-'+(x.v?'video':'open')+'="'+x.i+'">'+(x.v?play+' Видео':'Фото искр')+'</button></div></article>').join('')||'<div class="empty">Нет подходящих товаров. Попробуйте другой фильтр.</div>';
  document.querySelectorAll('.photo img').forEach((el,i)=>el.src=shown[i].pic)
